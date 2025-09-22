@@ -1,0 +1,5 @@
+## Append samples of your project ##
+resources:
+- volumesnaphot_v1_volumebackup.yaml
+- volumesnaphot_v1_volumerestore.yaml
+# +kubebuilder:scaffold:manifestskustomizesamples

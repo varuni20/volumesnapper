@@ -1,0 +1,71 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.18.0
+  name: volumebackups.volumesnaphot.varuni-dev.com
+spec:
+  group: volumesnaphot.varuni-dev.com
+  names:
+    kind: VolumeBackup
+    listKind: VolumeBackupList
+    plural: volumebackups
+    singular: volumebackup
+  scope: Namespaced
+  versions:
+  - name: v1
+    schema:
+      openAPIV3Schema:
+        description: VolumeBackup is the Schema for the volumebackups API
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: VolumeBackupSpec defines the desired state of VolumeBackup
+            properties:
+              pvcName:
+                type: string
+              snapshotClassName:
+                type: string
+              snapshotName:
+                type: string
+            required:
+            - pvcName
+            - snapshotName
+            type: object
+          status:
+            description: VolumeBackupStatus defines the observed state of VolumeBackup.
+            properties:
+              creationTimestamp:
+                format: date-time
+                type: string
+              snapshotContentName:
+                type: string
+              snapshotReady:
+                type: boolean
+            required:
+            - snapshotReady
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

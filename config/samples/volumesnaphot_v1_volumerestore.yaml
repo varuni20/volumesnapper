@@ -1,0 +1,11 @@
+apiVersion: volumesnaphot.varuni-dev.com/v1
+kind: VolumeRestore
+metadata:
+  labels:
+    app.kubernetes.io/name: volumesnapper
+    app.kubernetes.io/managed-by: kustomize
+  name: volumerestore-sample
+spec:
+  snapshotName: my-pvc-snapshot-1
+  restorePVCName: my-restored-pvc
+  storageClassName: my-storage-class

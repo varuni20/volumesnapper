@@ -1,0 +1,11 @@
+apiVersion: volumesnaphot.varuni-dev.com/v1
+kind: VolumeBackup
+metadata:
+  labels:
+    app.kubernetes.io/name: volumesnapper
+    app.kubernetes.io/managed-by: kustomize
+  name: volumebackup-sample
+spec:
+  pvcName: my-pvc-name
+  snapshotName: my-pvc-snapshot-1
+  snapshotClassName: my-snapshot-class
